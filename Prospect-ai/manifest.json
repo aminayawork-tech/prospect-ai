@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Prospect AI — Smart Cold Email Generator",
+  "version": "5.1.0",
+  "description": "Generate personalized cold emails in seconds. Auto-scrapes websites, syncs to your dashboard.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": { "default_popup": "popup.html", "default_title": "Prospect AI" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_end" }],
+  "icons": { "16": "images/icon-16.png", "48": "images/icon-48.png", "128": "images/icon-128.png" }
+}

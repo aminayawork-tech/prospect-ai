@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prospect AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- HEADER -->
+        <div class="app-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="#4F46E5" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="6" stroke="#4F46E5" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="2.5" fill="#4F46E5"/>
+                    <line x1="12" y1="0" x2="12" y2="4" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="12" y1="20" x2="12" y2="24" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="0" y1="12" x2="4" y2="12" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="20" y1="12" x2="24" y2="12" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">Prospect <span style="color:#4F46E5">AI</span></span>
+            </div>
+            <div class="header-right">
+                <span class="scan-badge" id="scanBadge">—</span>
+                <button id="dashboardBtn" class="btn-dashboard" title="Open Dashboard">📊</button>
+            </div>
+        </div>
+
+        <!-- NAV TABS -->
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="generate">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Generate
+            </button>
+            <button class="nav-btn" data-tab="history">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                History
+            </button>
+            <button class="nav-btn" data-tab="settings">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Settings
+            </button>
+        </nav>
+
+        <!-- ========== GENERATE TAB ========== -->
+        <div id="generate" class="tab active">
+            <div class="scan-bar" id="scanBar">
+                <span class="scan-dot"></span>
+                <span id="scanText">Scanning page...</span>
+            </div>
+
+            <div class="card">
+                <div class="card-label">PROSPECT</div>
+                <div class="field">
+                    <input type="text" id="prospectName" placeholder="Contact name (optional)" class="input-lg">
+                </div>
+                <div class="field-row">
+                    <div class="field flex-1"><input type="text" id="targetCompany" placeholder="Company"></div>
+                    <div class="field flex-1"><input type="text" id="prospectEmail" placeholder="Email (auto-detected)"></div>
+                </div>
+                <details class="details-toggle">
+                    <summary>More fields <span class="badge" id="fieldCount">0</span></summary>
+                    <div class="details-inner">
+                        <div class="field"><textarea id="whatTheyDo" rows="2" placeholder="What they do..."></textarea></div>
+                        <div class="field"><textarea id="theirServices" rows="2" placeholder="Their services..."></textarea></div>
+                        <div class="field"><textarea id="theirMission" rows="2" placeholder="Mission / values..."></textarea></div>
+                        <div class="field"><input type="text" id="keyPeople" placeholder="Key people..."></div>
+                        <div class="field"><textarea id="highlights" rows="2" placeholder="Highlights..."></textarea></div>
+                        <div class="field"><input type="text" id="prospectWebsite" placeholder="Website"></div>
+                    </div>
+                </details>
+            </div>
+
+            <div class="card">
+                <div class="card-label">GOAL</div>
+                <div class="goal-pills">
+                    <label class="pill"><input type="radio" name="goal" value="Book a meeting/demo call" checked><span>📅 Meeting</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Explore a partnership or collaboration"><span>🤝 Partner</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Sell a product or service"><span>💰 Sell</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Get introduced to the right person"><span>🔗 Intro</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Get feedback on a product or idea"><span>💬 Feedback</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="custom"><span>✏️ Custom</span></label>
+                </div>
+                <input type="text" id="customGoal" placeholder="Describe your goal..." style="display:none;margin-top:8px;">
+            </div>
+
+            <button id="generateBtn" class="btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg>
+                Generate 3 Emails
+            </button>
+            <div id="genHint" class="hint">⚡ Smart templates • Add AI in Settings for premium quality</div>
+
+            <div id="loading" class="loading-card" style="display:none;">
+                <div class="loader"></div>
+                <span id="loadingText">Writing 3 versions...</span>
+                <div class="load-steps">
+                    <span id="ls1" class="ls active">v1</span>
+                    <span id="ls2" class="ls">v2</span>
+                    <span id="ls3" class="ls">v3</span>
+                </div>
+            </div>
+
+            <div id="error" class="error-card" style="display:none;"></div>
+
+            <div id="emailOutput" class="output-card" style="display:none;">
+                <div class="output-top">
+                    <div class="vtabs">
+                        <button class="vtab active" data-v="0">V1</button>
+                        <button class="vtab" data-v="1">V2</button>
+                        <button class="vtab" data-v="2">V3</button>
+                    </div>
+                    <div class="output-actions">
+                        <button id="copyBtn" class="btn-sm">📋 Copy</button>
+                        <button id="regenBtn" class="btn-sm">🔄 New 3</button>
+                    </div>
+                </div>
+                <div id="emailSubject" class="out-subject"></div>
+                <div id="emailBody" class="out-body"></div>
+                <div class="send-row">
+                    <button id="gmailBtn" class="send-btn gmail">
+                        <svg width="14" height="11" viewBox="0 0 16 12" fill="currentColor"><path d="M14.5 0H1.5C.67 0 0 .67 0 1.5v9C0 11.33.67 12 1.5 12h13c.83 0 1.5-.67 1.5-1.5v-9C16 .67 15.33 0 14.5 0zM14.5 3L8 7 1.5 3V1.5L8 5.5l6.5-4V3z"/></svg>
+                        Gmail
+                    </button>
+                    <button id="outlookBtn" class="send-btn outlook">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0C3.13 0 0 3.13 0 7s3.13 7 7 7 7-3.13 7-7S10.87 0 7 0zm3.5 4.5L7 7.5 3.5 4.5h7zM3 9.5v-5l4 3 4-3v5H3z"/></svg>
+                        Outlook
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== HISTORY TAB ========== -->
+        <div id="history" class="tab">
+            <div class="history-header">
+                <h3>Outreach History</h3>
+                <div style="display:flex;gap:4px;">
+                    <button id="exportBtn" class="btn-sm">📊 Export</button>
+                    <button id="openDashBtn" class="btn-sm" style="background:#EEF2FF;color:#4F46E5;border-color:#C7D2FE;">🖥️ Dashboard</button>
+                </div>
+            </div>
+            <div id="historyList" class="history-list">
+                <div class="empty-state">No emails generated yet.</div>
+            </div>
+            <button id="clearHistoryBtn" class="btn-danger-sm" style="display:none;">🗑️ Clear History</button>
+        </div>
+
+        <!-- ========== SETTINGS TAB ========== -->
+        <div id="settings" class="tab">
+            <div class="card">
+                <div class="card-label">YOUR INFO</div>
+                <div class="field"><input type="text" id="yourName" placeholder="Your name"></div>
+                <div class="field"><input type="text" id="yourRole" placeholder="Your role (CEO, Founder...)"></div>
+                <div class="field-row">
+                    <div class="field flex-1"><input type="text" id="websiteUrl" placeholder="Your website URL"></div>
+                    <button type="button" id="scanSiteBtn" class="btn-scan">Scan</button>
+                </div>
+                <div id="scanStatus" class="scan-result" style="display:none;"></div>
+                <div class="field"><input type="text" id="businessName" placeholder="Business name"></div>
+                <div class="field"><textarea id="businessDescription" rows="2" placeholder="What your business does..."></textarea></div>
+                <div class="field"><textarea id="uniqueValue" rows="2" placeholder="Your unique value proposition..."></textarea></div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">AI PROVIDER <span class="opt">(optional)</span></div>
+                <p class="card-desc">Works without AI. Add a provider for smarter emails.</p>
+                <div class="field">
+                    <select id="aiProvider">
+                        <option value="none">None — Smart Templates (Free)</option>
+                        <option value="claude">Claude (Anthropic)</option>
+                        <option value="openai">ChatGPT (OpenAI)</option>
+                        <option value="gemini">Gemini (Google)</option>
+                    </select>
+                </div>
+                <div class="field" id="keyField" style="display:none;">
+                    <input type="password" id="apiKey" placeholder="Paste API key...">
+                    <span class="hint" id="keyHint"></span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">DASHBOARD SYNC <span class="opt">(optional)</span></div>
+                <p class="card-desc">Connect to your Prospect AI dashboard to sync emails.</p>
+                <div class="field"><input type="text" id="dashboardUrl" placeholder="https://your-app.vercel.app"></div>
+                <div id="syncStatus" class="hint"></div>
+            </div>
+
+            <button id="saveBtn" class="btn-primary">Save Settings</button>
+            <div id="saveMsg" class="save-msg" style="display:none;"></div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
